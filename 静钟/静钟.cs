@@ -6,10 +6,7 @@ namespace RTY
 {
     public partial class 静钟 : Form
     {
-        public 静钟 ()
-        {
-            构造(); 添加事件();
-        }
+        public 静钟 () { 构造(); 添加事件(); }
         private DateTime DTNow = DateTime.Now;
         private String W1S
         {

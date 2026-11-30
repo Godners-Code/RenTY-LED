@@ -21,7 +21,7 @@ namespace RTY
             LedW1.Location = new Point(350, 10); LedW1.Name = "LedW1"; LedW1.Size = new Size(30, 55);
             LedW2.Location = new Point(390, 10); LedW2.Name = "LedW2"; LedW2.Size = new Size(30, 55);
             LedMill.Location = new Point(310, 75); LedMill.Name = "LedMill"; LedMill.Size = new Size(110, 65);
-            LedFlash.Location = new Point(280, 95); LedFlash.Name = "LedFlash"; LedFlash.Size = new Size(15, 15);
+            LedFlash.Location = new Point(285, 100); LedFlash.Name = "LedFlash"; LedFlash.Size = new Size(15, 15);
             Controls.Add(LedFlash); Controls.Add(LedW2); Controls.Add(LedW1);
             Controls.Add(LedDate); Controls.Add(LedTime); Controls.Add(LedMill);
             TimerMain.Enabled = true; TimerMain.Tick += new EventHandler(TimerMain_Tick);
