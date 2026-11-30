@@ -1,22 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.Application;
 
 namespace RTY
 {
     internal static class Program
     {
-        /// <summary>
-        /// 应用程序的主入口点。
-        /// </summary>
+        internal static Form F静钟;
         [STAThread]
-        static void Main ()
-        {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new 静钟());
-        }
+        internal static void Main () { EnableVisualStyles(); F静钟 = new 静钟(); Run(F静钟); }
     }
 }

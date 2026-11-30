@@ -30,7 +30,7 @@ namespace RTY
         {
             AutoScaleMode = AutoScaleMode.None; FormBorderStyle = FormBorderStyle.None;
             BackColor = Color.Black; ForeColor = Color.Red; ClientSize = new Size(425, 145);
-            Icon = 静钟ICON; Name = "静钟"; Text = "静钟";
+            Icon = 静钟ICON; Name = "静钟"; Text = "静钟"; Opacity = 0.7D;
         }
         private void 构造 () { 构造子控件(); 定义子控件(); 定义父控件(); }
     }
