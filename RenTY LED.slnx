@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Clean LED/静钟.csproj" Id="7de5ffee-7127-4d7f-a458-0a64b1d31092" />
   <Project Path="test/test.csproj" Id="67de3b03-796b-45cf-adc4-df5fef9ad2a5" />
   <Project Path="组件/组件.csproj" Id="977ad7f1-54b0-4fcc-ac26-41fe41ffbfe3" />
 </Solution>
