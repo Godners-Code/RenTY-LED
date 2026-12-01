@@ -22,8 +22,8 @@ namespace test2
         {
             start = DateTime.Now;
             时差管1.显示值 = ts;
-            时差管1.快闪点 = true;
-            时差管1.慢闪点 = true;
+            时差管1.快闪值 = true;
+            时差管1.慢闪值 = true;
             timer1.Enabled = !timer1.Enabled;
 
         }
@@ -31,9 +31,10 @@ namespace test2
         private void timer1_Tick (object sender, EventArgs e)
         {
             TimeSpan ts1 = start + ts - DateTime.Now;
-            时差管1.显示值 = ts1;
-            时差管1.快闪点 = ts1.Milliseconds / 5 % 2 == 0;
-            时差管1.慢闪点 = ts1.Milliseconds < 500;
+            时差管1.显示值 = ts1; 大秒管1.显示值 = ts1;
+            Boolean 快闪值 = ts1.Milliseconds / 5 % 2 == 0;
+            时差管1.快闪值 = 快闪值; 大秒管1.快闪值 = 快闪值;
+            时差管1.慢闪值 = ts1.Milliseconds < 500;
 
         }
     }

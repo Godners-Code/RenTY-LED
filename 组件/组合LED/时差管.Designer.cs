@@ -16,14 +16,14 @@ namespace RTY
         }
         private void 构造子控件 ()
         {
-            MH.Location = new Point(10, 10); MH.Name = "MH"; MH.Size = new Size(60, 110);
-            ML.Location = new Point(80, 10); ML.Name = "ML"; ML.Size = new Size(60, 110);
-            WS.Location = new Point(150, 10); WS.Name = "WS"; WS.Size = new Size(10, 110);
-            SH.Location = new Point(170, 10); SH.Name = "SH"; SH.Size = new Size(60, 110);
-            SL.Location = new Point(240, 10); SL.Name = "SL"; SL.Size = new Size(60, 110);
-            WF.Location = new Point(310, 10); WF.Name = "WF"; WF.Size = new Size(10, 110);
-            FH.Location = new Point(330, 10); FH.Name = "FH"; FH.Size = new Size(60, 110);
-            FL.Location = new Point(400, 10); FL.Name = "FL"; FL.Size = new Size(60, 110);
+            MH.Location = new Point(10, 10); MH.Name = "MH"; MH.Size = 常量.默认数码管大小;
+            ML.Location = new Point(80, 10); ML.Name = "ML"; ML.Size = 常量.默认数码管大小;
+            WS.Location = new Point(150, 10); WS.Name = "WS"; WS.Size = 常量.默认间隔管大小;
+            SH.Location = new Point(170, 10); SH.Name = "SH"; SH.Size = 常量.默认数码管大小;
+            SL.Location = new Point(240, 10); SL.Name = "SL"; SL.Size = 常量.默认数码管大小;
+            WF.Location = new Point(310, 10); WF.Name = "WF"; WF.Size = 常量.默认间隔管大小;
+            FH.Location = new Point(330, 10); FH.Name = "FH"; FH.Size = 常量.默认数码管大小;
+            FL.Location = new Point(400, 10); FL.Name = "FL"; FL.Size = 常量.默认数码管大小;
             Controls.Add(FL); Controls.Add(FH); Controls.Add(WF); Controls.Add(SL);
             Controls.Add(SH); Controls.Add(WS); Controls.Add(ML); Controls.Add(MH);
         }
@@ -32,7 +32,7 @@ namespace RTY
             Margin = 无间距; Padding = 无间距; Name = "时差管"; Size = 常量.默认大小;
             AutoScaleMode = 不缩放; ClientSize = 常量.默认大小; ImeMode = 无输入法;
             ForeColor = 默认亮色; DarkColor = 默认暗色; BackColor = 默认背色;
-            显示值 = 零时差; 快闪点 = false; 慢闪点 = false;
+            显示值 = 零时差; 快闪值 = false; 慢闪值 = false;
         }
         private void 构造 () { 定义子控件(); 构造子控件(); 构造父控件(); }
     }

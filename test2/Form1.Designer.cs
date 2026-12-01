@@ -31,8 +31,9 @@
             this.components = new System.ComponentModel.Container();
             this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
-            this.时差管1 = new RTY.时差管();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.时差管1 = new RTY.时差管();
+            this.大秒管1 = new RTY.大秒管();
             this.SuspendLayout();
             // 
             // button1
@@ -54,26 +55,40 @@
             this.label1.TabIndex = 2;
             this.label1.Text = "label1";
             // 
-            // 时差管1
-            // 
-            this.时差管1.DarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.时差管1.Location = new System.Drawing.Point(12, 42);
-            this.时差管1.Name = "时差管1";
-            this.时差管1.Size = new System.Drawing.Size(238, 79);
-            this.时差管1.TabIndex = 0;
-            this.时差管1.快闪点 = false;
-            this.时差管1.慢闪点 = false;
-            this.时差管1.显示值 = System.TimeSpan.Parse("00:00:00");
-            // 
             // timer1
             // 
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
+            // 
+            // 时差管1
+            // 
+            this.时差管1.DarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.时差管1.ImeMode = System.Windows.Forms.ImeMode.Disable;
+            this.时差管1.Location = new System.Drawing.Point(12, 42);
+            this.时差管1.Margin = new System.Windows.Forms.Padding(0);
+            this.时差管1.Name = "时差管1";
+            this.时差管1.Size = new System.Drawing.Size(238, 79);
+            this.时差管1.TabIndex = 0;
+            this.时差管1.快闪值 = false;
+            this.时差管1.慢闪值 = false;
+            this.时差管1.显示值 = System.TimeSpan.Parse("00:00:00");
+            // 
+            // 大秒管1
+            // 
+            this.大秒管1.DarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.大秒管1.Location = new System.Drawing.Point(91, 187);
+            this.大秒管1.Name = "大秒管1";
+            this.大秒管1.Size = new System.Drawing.Size(260, 65);
+            this.大秒管1.TabIndex = 3;
+            this.大秒管1.快闪值 = false;
+            this.大秒管1.慢闪值 = false;
+            this.大秒管1.显示值 = System.TimeSpan.Parse("00:00:00");
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.大秒管1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.时差管1);
@@ -90,6 +105,7 @@
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Timer timer1;
+        private RTY.大秒管 大秒管1;
     }
 }
 

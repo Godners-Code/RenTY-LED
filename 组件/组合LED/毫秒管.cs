@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using T字符集 = System.Collections.Generic.Dictionary<System.String, System.String>;
+using static RTY.C静态;
 
 namespace RTY
 {
@@ -21,12 +22,12 @@ namespace RTY
         [Category("Appearance")]
         public Color DarkColor { get => 颜色.暗色; set { 颜色.暗色 = value; 变色(); } }
         private DateTime _显示值;
-        /// <summary>显示值（只取日期）</summary>
+        /// <summary>显示值，只取毫秒</summary>
         [Category("Appearance")]
         public DateTime 显示值 { get => _显示值; set { _显示值 = value; 画数字(); } }
         /// <summary>保留属性，无用</summary>
         [Category("Appearance")]
-        public Boolean 亮间隔 { get => true; set { } }
+        public Boolean 亮间隔 { get => true; set => 空方法(); }
         private void 变色 () => 常量.变色(this, 颜色);
         private void 画数字 ()
         { T字符集 T = C静态.字符集(显示值); foreach (数码管 C in 数码管组) C.显示值 = T[C.Name]; }

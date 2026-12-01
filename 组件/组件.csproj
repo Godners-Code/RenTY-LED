@@ -71,6 +71,12 @@
     </Compile>
     <Compile Include="类资源\C尺寸.cs" />
     <Compile Include="类资源\C颜色.cs" />
+    <Compile Include="组合LED\大秒管.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="组合LED\大秒管.Designer.cs">
+      <DependentUpon>大秒管.cs</DependentUpon>
+    </Compile>
     <Compile Include="组合LED\日期管.cs">
       <SubType>UserControl</SubType>
     </Compile>

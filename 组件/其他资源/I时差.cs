@@ -15,9 +15,9 @@ namespace RTY
         /// <summary>显示时钟</summary>
         TimeSpan 显示值 { get; set; }
         /// <summary>慢闪点</summary>
-        Boolean 慢闪点 { get; set; }
+        Boolean 慢闪值 { get; set; }
         /// <summary>快闪点</summary>
-        Boolean 快闪点 { get; set; }
+        Boolean 快闪值 { get; set; }
         /// <summary>刷新显示</summary>
         void 重绘 ();
     }
