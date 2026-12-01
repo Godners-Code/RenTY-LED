@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="test/test.csproj" Id="67de3b03-796b-45cf-adc4-df5fef9ad2a5" />
+  <Project Path="test2/test2.csproj" Id="f1e4031e-c6bc-4602-9020-006184b90fa0" />
   <Project Path="组件/组件.csproj" Id="977ad7f1-54b0-4fcc-ac26-41fe41ffbfe3" />
   <Project Path="静钟/静钟.csproj" Id="375c8215-333f-43c3-83ba-185d99affa14" />
 </Solution>

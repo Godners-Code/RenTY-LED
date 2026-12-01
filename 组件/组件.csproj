@@ -36,11 +36,14 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="其他资源\I单管.cs" />
+    <Compile Include="其他资源\I时差.cs" />
     <Compile Include="其他资源\I时钟.cs" />
     <Compile Include="其他资源\I颜色.cs" />
     <Compile Include="类资源\C刷子.cs" />
@@ -73,6 +76,12 @@
     </Compile>
     <Compile Include="组合LED\日期管.Designer.cs">
       <DependentUpon>日期管.cs</DependentUpon>
+    </Compile>
+    <Compile Include="组合LED\时差管.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="组合LED\时差管.Designer.cs">
+      <DependentUpon>时差管.cs</DependentUpon>
     </Compile>
     <Compile Include="组合LED\时间管.cs">
       <SubType>UserControl</SubType>

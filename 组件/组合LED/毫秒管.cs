@@ -1,9 +1,8 @@
 ﻿using System;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
-using T字符 = System.Collections.Generic.Dictionary<System.String, System.String>;
+using T字符集 = System.Collections.Generic.Dictionary<System.String, System.String>;
 
 namespace RTY
 {
@@ -30,7 +29,7 @@ namespace RTY
         public Boolean 亮间隔 { get => true; set { } }
         private void 变色 () => 常量.变色(this, 颜色);
         private void 画数字 ()
-        { T字符 T = C静态.时钟字符(显示值); foreach (数码管 C in 数码管组) C.显示值 = T[C.Name]; }
+        { T字符集 T = C静态.字符集(显示值); foreach (数码管 C in 数码管组) C.显示值 = T[C.Name]; }
         /// <summary>刷新显示</summary>
         public void 重绘 () => 画数字();
     }

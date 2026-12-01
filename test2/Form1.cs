@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace test2
+{
+    public partial class Form1 : Form
+    {
+        public Form1 ()
+        {
+            InitializeComponent();
+        }
+        TimeSpan ts = new TimeSpan(1,20,30);
+        DateTime start;
+        private void button1_Click (object sender, EventArgs e)
+        {
+            start = DateTime.Now;
+            时差管1.显示值 = ts;
+            时差管1.快闪点 = true;
+            时差管1.慢闪点 = true;
+            timer1.Enabled = !timer1.Enabled;
+
+        }
+
+        private void timer1_Tick (object sender, EventArgs e)
+        {
+            TimeSpan ts1 = start + ts - DateTime.Now;
+            时差管1.显示值 = ts1;
+            时差管1.快闪点 = ts1.Milliseconds / 5 % 2 == 0;
+            时差管1.慢闪点 = ts1.Milliseconds < 500;
+
+        }
+    }
+}
