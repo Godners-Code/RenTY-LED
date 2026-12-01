@@ -57,20 +57,18 @@ namespace RTY
             internal static String ML (TimeSpan TS) => $"{(Int32)TS.TotalMinutes % 10}";
             internal static String SH (TimeSpan TS) => $"{TS.Seconds / 10}";
             internal static String SL (TimeSpan TS) => $"{TS.Seconds % 10}";
-            internal static String FH (TimeSpan TS) => $"{TS.Milliseconds / 1000}";
-            internal static String FL (TimeSpan TS) => $"{TS.Milliseconds / 100 % 10}";
             internal static String S1 (TimeSpan TS) => $"{(Int32)TS.TotalSeconds / 1000}";
             internal static String S2 (TimeSpan TS) => $"{(Int32)TS.TotalSeconds / 100 % 10}";
             internal static String S3 (TimeSpan TS) => $"{(Int32)TS.TotalSeconds / 10 % 10}";
             internal static String S4 (TimeSpan TS) => $"{(Int32)TS.TotalSeconds % 10}";
-            internal static String F1 (TimeSpan TS) => $"{TS.Milliseconds / 1000}";
-            internal static String F2 (TimeSpan TS) => $"{TS.Milliseconds / 100 % 10}";
+            internal static String F1 (TimeSpan TS) => $"{TS.Milliseconds / 100}";
+            internal static String F2 (TimeSpan TS) => $"{TS.Milliseconds / 10 % 10}";
             internal static String F3 (TimeSpan TS) => $"{TS.Milliseconds % 10}";
         }
         private readonly static T时差计算 时差计算 = new T时差计算 {
             { "MH", TS.MH }, { "ML", TS.ML }, { "SH", TS.SH }, { "SL", TS.SL },
-            { "FH", TS.FH }, { "FL", TS.FL }, { "S1", TS.S1 }, { "S2", TS.S2 },
-            { "S3", TS.S3 }, { "S4", TS.S4 }, { "F1", TS.F1 }, { "F2", TS.F2 }, { "F3", TS.F3 } };
+            { "S1", TS.S1 }, { "S2", TS.S2 }, { "S3", TS.S3 }, { "S4", TS.S4 },
+            { "F1", TS.F1 }, { "F2", TS.F2 }, { "F3", TS.F3 } };
         internal static T字符集 字符集 (DateTime DT)
         {
             T字符集 S = new T字符集();
