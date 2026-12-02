@@ -12,6 +12,7 @@ namespace RTY
         private 单色灯 退出, 最小, 顶层, 开始, 暂停, 停止;
         private 时差管 带分钟; private 大秒管 只有秒; private Timer 掐表;
         private I单管[] 单管组; private I时差[] 时差组;
+        private readonly Size 灯大小 = new Size(20, 20), 管大小 = new Size(208, 52);
         private void 定义子控件 ()
         {
             退出 = new 单色灯(); 最小 = new 单色灯(); 顶层 = new 单色灯();
@@ -23,14 +24,14 @@ namespace RTY
         private Color CFA (Int32 Red, Int32 Green, Int32 Blue) => Color.FromArgb(Red, Green, Blue);
         private void 构造子控件 ()
         {
-            退出.Location = new Point(10, 10); 退出.Name = "退出"; 退出.Size = new Size(20, 20);
-            最小.Location = new Point(40, 10); 最小.Name = "最小化"; 最小.Size = new Size(20, 20);
-            顶层.Location = new Point(70, 10); 顶层.Name = "顶层显示"; 顶层.Size = new Size(20, 20);
-            开始.Location = new Point(138, 10); 开始.Name = "开始"; 开始.Size = new Size(20, 20);
-            暂停.Location = new Point(168, 10); 暂停.Name = "暂停"; 暂停.Size = new Size(20, 20);
-            停止.Location = new Point(198, 10); 停止.Name = "停止"; 停止.Size = new Size(20, 20);
-            只有秒.Location = new Point(10, 102); 只有秒.Name = "只有秒"; 只有秒.Size = new Size(208, 52);
-            带分钟.Location = new Point(10, 40); 带分钟.Name = "带分钟"; 带分钟.Size = new Size(208, 52);
+            退出.Location = new Point(10, 10); 退出.Name = "退出"; 退出.Size = 灯大小;
+            最小.Location = new Point(40, 10); 最小.Name = "最小化"; 最小.Size = 灯大小;
+            顶层.Location = new Point(70, 10); 顶层.Name = "顶层显示"; 顶层.Size = 灯大小;
+            开始.Location = new Point(138, 10); 开始.Name = "开始"; 开始.Size = 灯大小;
+            暂停.Location = new Point(168, 10); 暂停.Name = "暂停"; 暂停.Size = 灯大小;
+            停止.Location = new Point(198, 10); 停止.Name = "停止"; 停止.Size = 灯大小;
+            只有秒.Location = new Point(10, 102); 只有秒.Name = "只有秒"; 只有秒.Size = 管大小;
+            带分钟.Location = new Point(10, 40); 带分钟.Name = "带分钟"; 带分钟.Size = 管大小;
             Controls.Add(开始); Controls.Add(暂停); Controls.Add(停止); Controls.Add(带分钟);
             Controls.Add(退出); Controls.Add(最小); Controls.Add(顶层); Controls.Add(只有秒);
             掐表.Interval = 10;
