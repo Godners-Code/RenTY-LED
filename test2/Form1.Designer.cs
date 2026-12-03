@@ -34,6 +34,7 @@
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.时差管1 = new RTY.时差管();
             this.大秒管1 = new RTY.大秒管();
+            this.数码管1 = new RTY.数码管();
             this.SuspendLayout();
             // 
             // button1
@@ -75,7 +76,9 @@
             // 大秒管1
             // 
             this.大秒管1.DarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.大秒管1.ImeMode = System.Windows.Forms.ImeMode.Disable;
             this.大秒管1.Location = new System.Drawing.Point(91, 187);
+            this.大秒管1.Margin = new System.Windows.Forms.Padding(0);
             this.大秒管1.Name = "大秒管1";
             this.大秒管1.Size = new System.Drawing.Size(260, 65);
             this.大秒管1.TabIndex = 3;
@@ -83,11 +86,23 @@
             this.大秒管1.慢闪值 = false;
             this.大秒管1.显示值 = System.TimeSpan.Parse("00:00:00");
             // 
+            // 数码管1
+            // 
+            this.数码管1.DarkColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.数码管1.ImeMode = System.Windows.Forms.ImeMode.Disable;
+            this.数码管1.Location = new System.Drawing.Point(394, 174);
+            this.数码管1.Margin = new System.Windows.Forms.Padding(0);
+            this.数码管1.Name = "数码管1";
+            this.数码管1.Size = new System.Drawing.Size(94, 160);
+            this.数码管1.TabIndex = 4;
+            this.数码管1.显示值 = "空";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.数码管1);
             this.Controls.Add(this.大秒管1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.button1);
@@ -106,6 +121,7 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Timer timer1;
         private RTY.大秒管 大秒管1;
+        private RTY.数码管 数码管1;
     }
 }
 

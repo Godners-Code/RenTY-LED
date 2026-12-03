@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -18,13 +19,17 @@ namespace test2
         }
         TimeSpan ts = new TimeSpan(1,20,30);
         DateTime start;
+        String S = "空0123456789_ABCDEFabcdef"; Int32 N = 0;
         private void button1_Click (object sender, EventArgs e)
         {
-            start = DateTime.Now;
-            时差管1.显示值 = ts;
-            时差管1.快闪值 = true;
-            时差管1.慢闪值 = true;
-            timer1.Enabled = !timer1.Enabled;
+            //start = DateTime.Now;
+            //时差管1.显示值 = ts;
+            //时差管1.快闪值 = true;
+            //时差管1.慢闪值 = true;
+            //timer1.Enabled = !timer1.Enabled;
+            数码管1.显示值 =  S.Substring(N , 1);
+            label1.Text = $"[{N}] = {S.Substring(N , 1)}";
+            N = (N+1)%(S.Length);
 
         }
 

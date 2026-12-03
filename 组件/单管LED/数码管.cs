@@ -9,9 +9,11 @@ namespace RTY
     /// <summary>七段数字</summary>
     public partial class 数码管 : UserControl, I单管, I颜色
     {
-        private const String 真值表_键 = "空0123456789";
+        private const String 真值表_键 = "空0123456789_ABCDEFabcdef";
         private const String 真值表_值 = ",上下乾坤艮巽,艮巽,上中下坤艮,上中下艮巽,中乾艮巽," +
-            "上中下乾巽,上中下乾坤巽,上艮巽,上中下乾坤艮巽,上中下乾艮巽";
+            "上中下乾巽,上中下乾坤巽,上艮巽,上中下乾坤艮巽,上中下乾艮巽,下,上中乾坤艮巽," +
+            "中下乾坤巽, 上下乾坤,中下坤艮巽,上中下乾坤,上中乾坤,上中乾坤艮巽,中下乾坤巽," +
+            "上下乾坤,中下坤艮巽,上中下乾坤,上中乾坤";
         private readonly C单管 常量 = new C单管(60F, 110F, 真值表_键, 真值表_值);
         private readonly C单元 上 = new C单元("上", 多边形, 2, 1, 3, 0, 9, 0, 10, 1, 9, 2, 3, 2),
             中 = new C单元("中", 多边形, 2, 11, 3, 10, 9, 10, 10, 11, 9, 12, 3, 12),
