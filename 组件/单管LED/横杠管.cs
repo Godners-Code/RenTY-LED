@@ -3,6 +3,8 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using static RTY.E形状;
+using static RTY.CM.ZV;
+using static RTY.CM.ST;
 
 namespace RTY
 {
@@ -18,10 +20,9 @@ namespace RTY
         /// <summary>构造控件</summary>
         public 横杠管 ()
         {
-            AutoScaleMode = C静态.不缩放; ClientSize = 常量.默认大小; ImeMode = C静态.无输入法;
-            坐标 = new C坐标(this, 常量); Margin = C静态.无间距; Padding = C静态.无间距;
-            单元组 = new C单元[] { 左, 杠, 右 }; 刷子 = new C刷子(常量);
-            显示值 = "空"; 重绘();
+            AutoScaleMode = 不缩放; ClientSize = 常量.默认大小; ImeMode = 无输入法;
+            坐标 = new C坐标(this, 常量); Margin = 无间距; Padding = 无间距;
+            单元组 = new C单元[] { 左, 杠, 右 }; 刷子 = new C刷子(常量); 显示值 = "空"; 重绘();
         }
         /// <summary>点亮颜色</summary>
         public override Color ForeColor { get => 刷子.亮色; set { 刷子.亮色 = value; 重绘(); } }
@@ -39,7 +40,7 @@ namespace RTY
         /// <summary>刷新显示</summary>
         public void 重绘 ()
         {
-            重算(); Graphics G = CreateGraphics(); G.Clear(刷子.背色); 
+            重算(); Graphics G = CreateGraphics(); G.Clear(刷子.背色);
             foreach (C单元 元 in 单元组) G.FillRegion(选色(元.字符), 元.区域); G.Dispose();
         }
     }

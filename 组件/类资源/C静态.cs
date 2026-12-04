@@ -6,22 +6,17 @@ using T时差计算 = System.Collections.Generic.Dictionary<
     System.String, System.Func<System.TimeSpan, System.String>>;
 using T时钟计算 = System.Collections.Generic.Dictionary<
     System.String, System.Func<System.DateTime, System.String>>;
+using static RTY.CM.ZV;
+using static RTY.CM.ST;
 
 namespace RTY
 {
     /// <summary>静态资源类</summary>
     public static class C静态
     {
-        internal readonly static Padding 无间距 = new Padding(0);
-        internal readonly static Color 默认亮色 = Color.FromArgb(255, 0, 0),
-            默认背色 = Color.FromArgb(0,0,0), 默认暗色 = Color.FromArgb(64, 0, 0);
-        internal const AutoScaleMode 不缩放 = AutoScaleMode.None;
-        internal const ImeMode 无输入法 = ImeMode.Disable;
-        internal readonly static DateTime 默认时钟 = new DateTime(2000, 1, 1, 0, 0, 0);
-        internal static void 空方法 () { }
-        /// <summary>零时差</summary>
-        public readonly static TimeSpan 零时差 = TimeSpan.Zero;
-        internal static TimeSpan 非负时差 (TimeSpan TS) => TS < TimeSpan.Zero ? TimeSpan.Zero : TS;
+        internal readonly static Color 默认亮色 = 造色(255, 0, 0),
+            默认背色 = 造色(0, 0, 0), 默认暗色 = 造色(64, 0, 0);
+        internal static TimeSpan 非负时差 (TimeSpan TS) => TS < 零时差 ? 零时差 : TS;
         /// <summary>间隔控件</summary>
         /// <param name="真值">是否点亮</param>
         /// <returns>间隔控件显示值</returns>

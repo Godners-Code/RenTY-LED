@@ -6,6 +6,7 @@ using static RTY.E形状;
 using T点组 = System.Collections.Generic.List<System.Drawing.PointF>;
 using T画法 = System.Collections.Generic.Dictionary<RTY.E形状, System.Func<System.Int32[], System.Drawing.Region>>;
 
+
 namespace RTY
 {
     internal class C坐标

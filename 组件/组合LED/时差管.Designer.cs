@@ -1,6 +1,8 @@
 ﻿using System.Drawing;
 using System.Windows.Forms;
 using static RTY.C静态;
+using static RTY.CM.ZV;
+using static RTY.CM.ST;
 
 namespace RTY
 {

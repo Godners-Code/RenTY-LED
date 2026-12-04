@@ -36,10 +36,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
-    <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="其他资源\I单管.cs" />
@@ -114,6 +112,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="RenTY LED.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\公共\公共.csproj">
+      <Project>{6ce99fa1-4abf-46f3-a71f-e89ae4a727f5}</Project>
+      <Name>公共</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

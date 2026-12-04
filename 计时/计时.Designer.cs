@@ -3,7 +3,8 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using static RTY.C静态;
-using static System.Windows.Forms.FormBorderStyle;
+using static RTY.CM.ZV;
+using static RTY.CM.ST;
 using static RTY.Properties.Resources;
 
 namespace RTY
@@ -22,7 +23,6 @@ namespace RTY
             单管组 = new I单管[] { 退出, 最小, 顶层, 开始, 暂停, 停止 };
             时差组 = new I时差[] { 带分钟, 只有秒 };
         }
-        private Color CFA (Int32 Red, Int32 Green, Int32 Blue) => Color.FromArgb(Red, Green, Blue);
         private void 控件 ()
         {
             退出.Location = new Point(10, 10); 退出.Name = "退出"; 退出.Size = 灯大小;
@@ -40,10 +40,10 @@ namespace RTY
         private void 双显示 (TimeSpan TSNow) { 只有秒.显示值 = TSNow; 带分钟.显示值 = TSNow; }
         private void 颜色 ()
         {
-            退出.ForeColor = CFA(255, 0, 0); 最小.ForeColor = CFA(255, 255, 0);
-            顶层.ForeColor = CFA(0, 255, 0); 顶层.DarkColor = CFA(0, 64, 0);
-            停止.ForeColor = CFA(255, 0, 255); 暂停.ForeColor = CFA(255, 128, 0);
-            开始.ForeColor = CFA(0, 255, 255); 双显示(零时差);
+            退出.ForeColor = 造色(255, 0, 0); 最小.ForeColor = 造色(255, 255, 0);
+            顶层.ForeColor = 造色(0, 255, 0); 顶层.DarkColor = 造色(0, 64, 0);
+            停止.ForeColor = 造色(255, 0, 255); 暂停.ForeColor = 造色(255, 128, 0);
+            开始.ForeColor = 造色(0, 255, 255); 双显示(零时差);
             带分钟.快闪值 = true; 带分钟.慢闪值 = true; 只有秒.快闪值 = true;
             foreach (I单管 I in 单管组) I.显示值 = "亮"; 顶层.显示值 = "灭";
         }
@@ -56,18 +56,18 @@ namespace RTY
         }
         private void 窗体 ()
         {
-            BackColor = CFA(0, 0, 0); ClientSize = new Size(228, 164); FormBorderStyle = None;
-            Icon = 计时ICON; ImeMode = ImeMode.Disable; Name = "计时"; Opacity = 0.7D; Text = "计时";
+            BackColor = 造色(0, 0, 0); ClientSize = new Size(228, 164); FormBorderStyle = 无边框;
+            Icon = 计时ICON; ImeMode = 无输入法; Name = "计时"; Opacity = 0.7D; Text = "计时";
         }
         private Region R开始, R暂停, R停止; private Brush B绘图;
         private void 图标 ()
         {
-            R开始 = new Region(); R暂停 = new Region(); R停止 = new Region();
+            R开始 = 空区域; R暂停 = 空区域; R停止 = 空区域;
             R开始.MakeEmpty(); R暂停.MakeEmpty(); R停止.MakeEmpty();
             GraphicsPath GP = new GraphicsPath();
             GP.AddPolygon(new PointF[] { new PointF(5.83F, 5.83F),
                 new PointF(5.83F, 14.17F), new PointF(14.17F, 10F) });
-            R开始.Union(GP); B绘图 = new SolidBrush(CFA(64, 64, 64));
+            R开始.Union(GP); B绘图 = new SolidBrush(造色(64, 64, 64));
             R暂停.Union(new RectangleF(5.83F, 5.83F, 2.78F, 8.33F));
             R暂停.Union(new RectangleF(11.39F, 5.83F, 2.78F, 8.33F));
             R停止.Union(new RectangleF(5.83F, 5.83F, 8.33F, 8.33F));

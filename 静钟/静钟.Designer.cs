@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 using static RTY.Properties.Resources;
+using static RTY.CM.ST;
 
 namespace RTY
 {
@@ -28,10 +29,9 @@ namespace RTY
         }
         private void 定义父控件 ()
         {
-            AutoScaleMode = AutoScaleMode.None; FormBorderStyle = FormBorderStyle.None;
-            BackColor = Color.Black; ForeColor = Color.Red; ClientSize = new Size(425, 145);
-            Icon = 静钟ICON; Name = "静钟"; Text = "静钟"; Opacity = 0.7D;
+            FormBorderStyle = 无边框; BackColor = 造色(0, 0, 0); Opacity = 0.7D;
+            ClientSize = new Size(425, 145); Icon = 静钟ICON; Name = "静钟"; Text = "静钟"; 
         }
-        private void 构造 () { 构造子控件(); 定义子控件(); 定义父控件(); }
+        private void 构造 () { 构造子控件(); 定义子控件(); 定义父控件(); 添加事件(); }
     }
 }

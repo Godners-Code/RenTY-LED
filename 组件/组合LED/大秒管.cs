@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using static RTY.C静态;
+using static RTY.CM.ZV;
 using T字符集 = System.Collections.Generic.Dictionary<System.String, System.String>;
 
 namespace RTY

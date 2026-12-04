@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
+using static RTY.C静态;
 using T字符集 = System.Collections.Generic.Dictionary<System.String, System.String>;
 
 namespace RTY
@@ -31,7 +32,7 @@ namespace RTY
         private void 变色 () => 常量.变色(this, 颜色);
         private void 画间隔 () { CH.显示值 = 间隔字; CL.显示值 = 间隔字; }
         private void 画数字 ()
-        { T字符集 T = C静态.字符集(显示值); foreach (数码管 C in 数码管组) C.显示值 = T[C.Name]; }
+        { T字符集 T = 字符集(显示值); foreach (数码管 C in 数码管组) C.显示值 = T[C.Name]; }
         /// <summary>刷新显示</summary>
         public void 重绘 () { 画数字(); 画间隔(); }
     }

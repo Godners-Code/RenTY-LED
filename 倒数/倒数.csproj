@@ -60,16 +60,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Deployment" />
     <Reference Include="System.Drawing" />
-    <Reference Include="System.Net.Http" />
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="倒数.cs">
@@ -103,6 +95,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\公共\公共.csproj">
+      <Project>{6ce99fa1-4abf-46f3-a71f-e89ae4a727f5}</Project>
+      <Name>公共</Name>
+    </ProjectReference>
     <ProjectReference Include="..\组件\组件.csproj">
       <Project>{977AD7F1-54B0-4FCC-AC26-41FE41FFBFE3}</Project>
       <Name>组件</Name>

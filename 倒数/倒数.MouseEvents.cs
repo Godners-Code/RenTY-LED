@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
+using static RTY.CM.MT;
 
 namespace RTY
 {
@@ -10,8 +11,6 @@ namespace RTY
         {
             private const Double MaxOpacity = 1D, MinOpacity = 0.3D; private static Object LastObject;
             private static Point FormLocation; private static Boolean OnMoving, LastMove;
-            private static Double Between (Double Value, Double MAX, Double MIN) =>
-                Math.Min(MAX, Math.Max(MIN, Value));
             private static Point MoveLocation (Object O, Point Mouse) =>
                 new Point(Mouse.X - FormLocation.X - ((O is Form) ? 0 : (O as Control).Left),
                     Mouse.Y - FormLocation.Y - ((O is Form) ? 0 : (O as Control).Top));
@@ -28,8 +27,7 @@ namespace RTY
             internal static void MouseWheel (Object O, MouseEventArgs E)
             {
                 Double D = FindForm(O).Opacity + Math.Sign(E.Delta) * 0.05D;
-                FindForm(O).Opacity = Between(D, MaxOpacity, MinOpacity);
-                ((倒数)FindForm(O)).重绘();
+                FindForm(O).Opacity = BTW(D, MaxOpacity, MinOpacity); ((倒数)FindForm(O)).重绘();
             }
             internal static void MouseClick (Object O, Action A)
             { if (LastMove && LastObject == O) { LastMove = false; LastObject = O; } else A(); }
