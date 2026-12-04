@@ -4,8 +4,9 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Windows.Forms;
-using static RTY.Properties.Resources;
 using static System.Windows.Forms.FormBorderStyle;
+using static RTY.CM.ST;
+using static RTY.RESX;
 
 namespace RTY
 {
@@ -65,15 +66,14 @@ namespace RTY
             V.Controls.Add(V1); V.Controls.Add(V2); V.Controls.Add(V3); V.Controls.Add(V4);
             V.Controls.Add(VT); V.Controls.Add(VC); Controls.Add(V);
         }
-        private Color CFA (Int32 Red, Int32 Green, Int32 Blue) => Color.FromArgb(Red, Green, Blue);
         private void 定义颜色 ()
         {
-            退出.ForeColor = CFA(255, 0, 0); 最小.ForeColor = CFA(255, 255, 0);
-            顶层.ForeColor = CFA(0, 255, 0); 顶层.DarkColor = CFA(0, 64, 0);
-            设置.ForeColor = CFA(0, 255, 255); 设置.DarkColor = CFA(0, 64, 64);
-            开始.ForeColor = CFA(255, 128, 0); 停止.ForeColor = CFA(255, 0, 255);
-            foreach (I颜色 I in S色) { I.ForeColor = CFA(0, 255, 0); I.DarkColor = CFA(0, 64, 0); }
-            foreach (I颜色 I in V色) { I.ForeColor = CFA(255, 0, 0); I.DarkColor = CFA(64, 0, 0); }
+            退出.ForeColor = 造色(255, 0, 0); 最小.ForeColor = 造色(255, 255, 0);
+            顶层.ForeColor = 造色(0, 255, 0); 顶层.DarkColor = 造色(0, 64, 0);
+            设置.ForeColor = 造色(0, 255, 255); 设置.DarkColor = 造色(0, 64, 64);
+            开始.ForeColor = 造色(255, 128, 0); 停止.ForeColor = 造色(255, 0, 255);
+            foreach (I颜色 I in S色) { I.ForeColor = 造色(0, 255, 0); I.DarkColor = 造色(0, 64, 0); }
+            foreach (I颜色 I in V色) { I.ForeColor = 造色(255, 0, 0); I.DarkColor = 造色(64, 0, 0); }
         }
         private void 初始显示 ()
         {
@@ -92,8 +92,8 @@ namespace RTY
         private void 构造窗体 ()
         {
             掐表.Enabled = false; 掐表.Interval = 400;
-            BackColor = CFA(0, 0, 0); ClientSize = new Size(295, 210); FormBorderStyle = None;
-            Icon = 倒数ICON; ImeMode = ImeMode.Disable; Name = "倒数"; Text = "倒数"; TopMost = true;
+            BackColor = 造色(0, 0, 0); ClientSize = new Size(295, 210); FormBorderStyle = None;
+            Icon = 主图标; ImeMode = ImeMode.Disable; Name = "倒数"; Text = "倒数"; TopMost = true;
         }
         private Region R设置, R开始, R停止; private Brush B图标;
         private void 预制图标 ()
@@ -103,7 +103,7 @@ namespace RTY
             GP = new GraphicsPath(); GP.AddEllipse(4.79F, 4.79F, 10.42F, 10.42F); R设置.Union(GP);
             GP = new GraphicsPath(); GP.AddPolygon(new PointF[] { new PointF(5.83F, 5.83F),
                 new PointF(5.83F, 14.17F), new PointF(14.17F, 10F) }); R开始.Union(GP);
-            R停止.Union(new RectangleF(5.83F, 5.83F, 8.33F, 8.33F)); B图标 = new SolidBrush(CFA(64, 64, 64));
+            R停止.Union(new RectangleF(5.83F, 5.83F, 8.33F, 8.33F)); B图标 = new SolidBrush(造色(64, 64, 64));
         }
         private void 构造 ()
         {

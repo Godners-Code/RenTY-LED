@@ -45,6 +45,11 @@
     <Compile Include="公共.数学.cs" />
     <Compile Include="公共.样式.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="公共.资源.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>公共.资源.resx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="RenTY LED.ico" />
@@ -54,6 +59,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="公共.转换.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="公共.资源.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>公共.资源.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -11,5 +11,9 @@
         public static partial class CV { }
         /// <summary>数学</summary>
         public static partial class MT { }
+        private static void a()
+        {
+            
+        }
     }
 }

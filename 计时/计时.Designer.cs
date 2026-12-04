@@ -5,7 +5,7 @@ using System.Windows.Forms;
 using static RTY.C静态;
 using static RTY.CM.ZV;
 using static RTY.CM.ST;
-using static RTY.Properties.Resources;
+using static RTY.RESX;
 
 namespace RTY
 {
@@ -57,7 +57,7 @@ namespace RTY
         private void 窗体 ()
         {
             BackColor = 造色(0, 0, 0); ClientSize = new Size(228, 164); FormBorderStyle = 无边框;
-            Icon = 计时ICON; ImeMode = 无输入法; Name = "计时"; Opacity = 0.7D; Text = "计时";
+            Icon = 主图标; ImeMode = 无输入法; Name = "计时"; Opacity = 0.7D; Text = "计时";
         }
         private Region R开始, R暂停, R停止; private Brush B绘图;
         private void 图标 ()
