@@ -6,7 +6,7 @@ using System.Drawing.Text;
 using System.Windows.Forms;
 using static System.Windows.Forms.FormBorderStyle;
 using static RTY.CM.ST;
-using static RTY.RESX;
+using static RTY.Properties.公共;
 
 namespace RTY
 {
@@ -91,7 +91,7 @@ namespace RTY
         private void 定义按键 () { 按键事件S(this); 按键事件M(this); 按键事件M(S); 按键事件M(V); }
         private void 构造窗体 ()
         {
-            掐表.Enabled = false; 掐表.Interval = 400;
+            掐表.Enabled = false; 掐表.Interval = 400; 
             BackColor = 造色(0, 0, 0); ClientSize = new Size(295, 210); FormBorderStyle = None;
             Icon = 主图标; ImeMode = ImeMode.Disable; Name = "倒数"; Text = "倒数"; TopMost = true;
         }

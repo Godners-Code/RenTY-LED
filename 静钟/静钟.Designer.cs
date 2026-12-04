@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
-using static RTY.RESX;
+using static RTY.Properties.公共;
 using static RTY.CM.ST;
 
 namespace RTY

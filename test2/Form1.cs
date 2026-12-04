@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static RTY.Properties.Resources;
+using static RTY.Properties.公共;
 
 namespace test2
 {
@@ -31,7 +31,7 @@ namespace test2
             //数码管1.显示值 =  S.Substring(N , 1);
             //label1.Text = $"[{N}] = {S.Substring(N , 1)}";
             //N = (N+1)%(S.Length);
-            Icon = RTY.Properties.Resources.主图标;
+            Icon = 主图标;
 
         }
 

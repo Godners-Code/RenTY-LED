@@ -40,6 +40,11 @@
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="键值.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>键值.resx</DependentUpon>
+    </Compile>
     <Compile Include="其他资源\I单管.cs" />
     <Compile Include="其他资源\I时差.cs" />
     <Compile Include="其他资源\I时钟.cs" />
@@ -118,6 +123,12 @@
       <Project>{6ce99fa1-4abf-46f3-a71f-e89ae4a727f5}</Project>
       <Name>公共</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="键值.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>键值.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

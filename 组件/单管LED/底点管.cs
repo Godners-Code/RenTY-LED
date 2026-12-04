@@ -2,9 +2,10 @@
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
-using static RTY.E形状;
-using static RTY.CM.ZV;
 using static RTY.CM.ST;
+using static RTY.CM.ZV;
+using static RTY.E形状;
+using static RTY.键值;
 
 namespace RTY
 {
@@ -13,7 +14,7 @@ namespace RTY
     {
         private const String 真值表_键 = "空灭亮";
         private const String 真值表_值 = ",,点";
-        private readonly C单管 常量 = new C单管 (10F, 110F, 真值表_键, 真值表_值);
+        private readonly C单管 常量 = new C单管 (10F, 110F, 三态管_键, 底点管_值);
         private readonly C单元 点 = new C单元("点", 矩形, 0, 20, 2, 22);
         private readonly C坐标 坐标; private readonly C单元[] 单元组; private readonly C刷子 刷子;
         /// <summary>构造控件</summary>

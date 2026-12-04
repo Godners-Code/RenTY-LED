@@ -2,18 +2,17 @@
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
-using static RTY.E形状;
-using static RTY.CM.ZV;
 using static RTY.CM.ST;
+using static RTY.CM.ZV;
+using static RTY.E形状;
+using static RTY.键值;
 
 namespace RTY
 {
     /// <summary>横杠管</summary>
     public partial class 横杠管 : UserControl, I单管, I颜色
     {
-        private const String 真值表_键 = "空灭亮";
-        private const String 真值表_值 = ",,左杠右";
-        private readonly C单管 常量 = new C单管 (30F, 110F, 真值表_键, 真值表_值);
+        private readonly C单管 常量 = new C单管 (30F, 110F, 三态管_键, 横杠管_值);
         private readonly C单元 杠 = new C单元("杠", 矩形, 1, 10, 5, 12),
             左 = new C单元("左", 椭圆, 0, 10, 2, 12), 右 = new C单元("右", 椭圆, 4, 10, 6, 12);
         private readonly C坐标 坐标; private readonly C单元[] 单元组; private readonly C刷子 刷子;

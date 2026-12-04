@@ -2,18 +2,17 @@
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
-using static RTY.E形状;
-using static RTY.CM.ZV;
 using static RTY.CM.ST;
+using static RTY.CM.ZV;
+using static RTY.E形状;
+using static RTY.键值;
 
 namespace RTY
 {
     /// <summary>单色灯</summary>
     public partial class 单色灯 : UserControl, I单管, I颜色
     {
-        private const String 真值表_键 = "空灭亮";
-        private const String 真值表_值 = ",,灯";
-        private readonly C单管 常量 = new C单管(10F, 10F, 真值表_键, 真值表_值);
+        private readonly C单管 常量 = new C单管(10F, 10F, 三态管_键, 单色灯_值);
         private readonly C单元 灯 = new C单元("灯", 椭圆, 0, 0, 2, 2);
         private readonly C坐标 坐标; private readonly C单元[] 单元组; private readonly C刷子 刷子;
         /// <summary>构造控件</summary>
