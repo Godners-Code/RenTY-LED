@@ -13,9 +13,8 @@ namespace RTY
         private 单色灯 退出, 最小, 顶层, 开始, 暂停, 停止;
         private 时差管 带分钟; private 大秒管 只有秒; private Timer 掐表;
         private I单管[] 单管组; private I时差[] 时差组;
-
         private readonly Size 灯大小 = new Size(20, 20), 管大小 = new Size(208, 52);
-        private void 定义控件 ()
+        private void 定义 ()
         {
             退出 = new 单色灯(); 最小 = new 单色灯(); 顶层 = new 单色灯();
             开始 = new 单色灯(); 暂停 = new 单色灯(); 停止 = new 单色灯();
@@ -24,7 +23,7 @@ namespace RTY
             时差组 = new I时差[] { 带分钟, 只有秒 };
         }
         private Color CFA (Int32 Red, Int32 Green, Int32 Blue) => Color.FromArgb(Red, Green, Blue);
-        private void 构造控件 ()
+        private void 控件 ()
         {
             退出.Location = new Point(10, 10); 退出.Name = "退出"; 退出.Size = 灯大小;
             最小.Location = new Point(40, 10); 最小.Name = "最小化"; 最小.Size = 灯大小;
@@ -39,7 +38,7 @@ namespace RTY
             掐表.Interval = 10;
         }
         private void 双显示 (TimeSpan TSNow) { 只有秒.显示值 = TSNow; 带分钟.显示值 = TSNow; }
-        private void 定义颜色 ()
+        private void 颜色 ()
         {
             退出.ForeColor = CFA(255, 0, 0); 最小.ForeColor = CFA(255, 255, 0);
             顶层.ForeColor = CFA(0, 255, 0); 顶层.DarkColor = CFA(0, 64, 0);
@@ -48,24 +47,20 @@ namespace RTY
             带分钟.快闪值 = true; 带分钟.慢闪值 = true; 只有秒.快闪值 = true;
             foreach (I单管 I in 单管组) I.显示值 = "亮"; 顶层.显示值 = "灭";
         }
-        private void 添加事件 ()
+        private void 事件 ()
         {
-            退出.Click += new EventHandler((O, E) => 退出C());
-            最小.Click += new EventHandler((O, E) => 最小C());
-            顶层.Click += new EventHandler((O, E) => 顶层C());
-            开始.Click += new EventHandler((O, E) => 开始C());
-            暂停.Click += new EventHandler((O, E) => 暂停C());
-            停止.Click += new EventHandler((O, E) => 停止C());
-            掐表.Tick += new EventHandler((O, E) => 掐表T());
-            Paint += new PaintEventHandler((O, E) => 重绘());
+            退出.Click += (O, E) => 退出C(); 最小.Click += (O, E) => 最小C();
+            顶层.Click += (O, E) => 顶层C(); 开始.Click += (O, E) => 开始C();
+            暂停.Click += (O, E) => 暂停C(); 停止.Click += (O, E) => 停止C();
+            掐表.Tick += (O, E) => 掐表T(); Paint += (O, E) => 重绘();
         }
-        private void 构造窗体 ()
+        private void 窗体 ()
         {
             BackColor = CFA(0, 0, 0); ClientSize = new Size(228, 164); FormBorderStyle = None;
             Icon = 计时ICON; ImeMode = ImeMode.Disable; Name = "计时"; Opacity = 0.7D; Text = "计时";
         }
         private Region R开始, R暂停, R停止; private Brush B绘图;
-        private void 绘图区 ()
+        private void 图标 ()
         {
             R开始 = new Region(); R暂停 = new Region(); R停止 = new Region();
             R开始.MakeEmpty(); R暂停.MakeEmpty(); R停止.MakeEmpty();
@@ -77,6 +72,6 @@ namespace RTY
             R暂停.Union(new RectangleF(11.39F, 5.83F, 2.78F, 8.33F));
             R停止.Union(new RectangleF(5.83F, 5.83F, 8.33F, 8.33F));
         }
-        private void 构建 () { 定义控件(); 构造控件(); 定义颜色(); 添加事件(); 鼠标事件(); 构造窗体(); 绘图区(); }
+        private void 构造 () { 定义(); 控件(); 颜色(); 事件(); 鼠标事件(); 窗体(); 图标(); }
     }
 }

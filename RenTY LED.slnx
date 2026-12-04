@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="test2/test2.csproj" Id="f1e4031e-c6bc-4602-9020-006184b90fa0" />
+  <Project Path="倒数/倒数.csproj" Id="9068657f-6bf2-4660-b7c4-59b0eab4ae43" />
   <Project Path="组件/组件.csproj" Id="977ad7f1-54b0-4fcc-ac26-41fe41ffbfe3" />
   <Project Path="计时/计时.csproj" Id="2923dfaf-8aad-4e09-ba44-e5c3b9824b80" />
   <Project Path="静钟/静钟.csproj" Id="375c8215-333f-43c3-83ba-185d99affa14" />

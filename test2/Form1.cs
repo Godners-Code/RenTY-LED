@@ -42,5 +42,10 @@ namespace test2
             时差管1.慢闪值 = ts1.Milliseconds < 500;
 
         }
+
+        private void Form1_KeyPress (object sender, KeyPressEventArgs e)
+        {
+
+        }
     }
 }

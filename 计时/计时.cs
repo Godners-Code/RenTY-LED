@@ -8,7 +8,7 @@ namespace RTY
 {
     public partial class 计时 : Form
     {
-        public 计时 () => 构建();
+        public 计时 () => 构造();
         private void 重绘 ()
         { foreach (I单管 I in 单管组) I.重绘(); foreach (I时差 I in 时差组) I.重绘(); 按钮(); }
         private void 按钮 ()

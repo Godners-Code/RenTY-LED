@@ -78,7 +78,7 @@ namespace RTY
         {
             T字符集 S = new T字符集();
             foreach (String K in 时差计算.Keys) S.Add(K, 时差计算[K](TS)); return S;
-        }
+        }        
     }
 }
 
