@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
-using static RTY.C静态;
-using static RTY.CM.ZV;
-using static RTY.CM.ST;
 using static RTY.CM.CV;
+using static RTY.CM.ST;
+using static RTY.CM.ZV;
+using static RTY.C静态;
 
 namespace RTY
 {
@@ -26,7 +26,7 @@ namespace RTY
         private void 开始C ()
         {
             if (掐表.Enabled) return; 掐表.Enabled = true;
-            开始时间 = 现在 - (累计时间 == 零时差 ? 零时差 : 累计时间);            
+            开始时间 = 现在 - (累计时间 == 零时差 ? 零时差 : 累计时间);
         }
         private void 暂停C ()
         {

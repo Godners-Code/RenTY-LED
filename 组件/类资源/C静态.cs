@@ -1,20 +1,19 @@
 ﻿using System;
 using System.Drawing;
-using System.Windows.Forms;
+using static RTY.CM.ST;
+using static RTY.CM.ZV;
 using T字符集 = System.Collections.Generic.Dictionary<System.String, System.String>;
 using T时差计算 = System.Collections.Generic.Dictionary<
     System.String, System.Func<System.TimeSpan, System.String>>;
 using T时钟计算 = System.Collections.Generic.Dictionary<
     System.String, System.Func<System.DateTime, System.String>>;
-using static RTY.CM.ZV;
-using static RTY.CM.ST;
 
 namespace RTY
 {
     /// <summary>静态资源类</summary>
     public static class C静态
     {
-        internal readonly static Color 默认亮色 = 造色(255, 0, 0),
+        internal static readonly Color 默认亮色 = 造色(255, 0, 0),
             默认背色 = 造色(0, 0, 0), 默认暗色 = 造色(64, 0, 0);
         internal static TimeSpan 非负时差 (TimeSpan TS) => TS < 零时差 ? 零时差 : TS;
         /// <summary>间隔控件</summary>
@@ -41,7 +40,7 @@ namespace RTY
             internal static String FM (DateTime DT) => $"{DT.Millisecond / 10 % 10}";
             internal static String FL (DateTime DT) => $"{DT.Millisecond % 10}";
         }
-        private readonly static T时钟计算 时钟计算 = new T时钟计算 {
+        private static readonly T时钟计算 时钟计算 = new T时钟计算 {
             { "Y1", DT.Y1 }, { "Y2", DT.Y2 }, { "Y3", DT.Y3 }, { "Y4", DT.Y4 },
             { "M1", DT.M1 }, { "M2", DT.M2 }, { "D1", DT.D1 }, { "D2", DT.D2 },
             { "HH", DT.HH }, { "HL", DT.HL }, { "MH", DT.MH }, { "ML", DT.ML },
@@ -60,7 +59,7 @@ namespace RTY
             internal static String F2 (TimeSpan TS) => $"{TS.Milliseconds / 10 % 10}";
             internal static String F3 (TimeSpan TS) => $"{TS.Milliseconds % 10}";
         }
-        private readonly static T时差计算 时差计算 = new T时差计算 {
+        private static readonly T时差计算 时差计算 = new T时差计算 {
             { "MH", TS.MH }, { "ML", TS.ML }, { "SH", TS.SH }, { "SL", TS.SL },
             { "S1", TS.S1 }, { "S2", TS.S2 }, { "S3", TS.S3 }, { "S4", TS.S4 },
             { "F1", TS.F1 }, { "F2", TS.F2 }, { "F3", TS.F3 } };
@@ -73,7 +72,7 @@ namespace RTY
         {
             T字符集 S = new T字符集();
             foreach (String K in 时差计算.Keys) S.Add(K, 时差计算[K](TS)); return S;
-        }        
+        }
     }
 }
 

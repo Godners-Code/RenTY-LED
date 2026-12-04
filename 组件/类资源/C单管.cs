@@ -2,7 +2,6 @@
 using System.Drawing;
 using T真值表 = System.Collections.Generic.Dictionary<System.String, System.String>;
 
-
 namespace RTY
 {
     internal class C单管

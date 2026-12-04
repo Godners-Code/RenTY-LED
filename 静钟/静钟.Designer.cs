@@ -30,7 +30,7 @@ namespace RTY
         private void 定义父控件 ()
         {
             FormBorderStyle = 无边框; BackColor = 造色(0, 0, 0); Opacity = 0.7D;
-            ClientSize = new Size(425, 145); Icon = 主图标; Name = "静钟"; Text = "静钟"; 
+            ClientSize = new Size(425, 145); Icon = 主图标; Name = "静钟"; Text = "静钟";
         }
         private void 构造 () { 构造子控件(); 定义子控件(); 定义父控件(); 添加事件(); }
     }

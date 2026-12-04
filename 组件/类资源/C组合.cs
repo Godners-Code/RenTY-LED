@@ -16,7 +16,7 @@ namespace RTY
             默认间隔管大小 = new Size(间隔管宽度, 间隔管高度);
         }
         internal void 变色 (Control 控件, C颜色 颜色)
-        {            
+        {
             foreach (I颜色 I in 控件.Controls)
             { I.BackColor = 颜色.背色; I.ForeColor = 颜色.亮色; I.DarkColor = 颜色.暗色; }
         }

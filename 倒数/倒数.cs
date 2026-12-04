@@ -2,8 +2,8 @@
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using static RTY.CM.ZV;
 using static RTY.CM.ST;
+using static RTY.CM.ZV;
 using static RTY.C静态;
 
 namespace RTY
@@ -13,7 +13,8 @@ namespace RTY
         public 倒数 () => 构造();
         private void 重绘 ()
         {
-            foreach (单色灯 I in 顶灯组) I.重绘(); 按钮(); foreach (I单管 I in S管.Concat(V管).ToArray()) I.重绘();
+            foreach (单色灯 I in 顶灯组) I.重绘(); 按钮();
+            foreach (I单管 I in S管.Concat(V管).ToArray()) I.重绘();
         }
         private void 按钮 ()
         {
