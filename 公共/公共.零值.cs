@@ -1,8 +1,8 @@
 ﻿namespace RTY
 {
-    public static partial class CM
+    static partial class CM
     {
-        public static partial class ZV
+        static partial class ZV
         {
             /// <summary>零时差</summary>
             public static readonly System.TimeSpan 零时差 = System.TimeSpan.Zero;

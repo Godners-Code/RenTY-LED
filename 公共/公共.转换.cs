@@ -1,8 +1,8 @@
 ﻿namespace RTY
 {
-    public static partial class CM
+    static partial class CM
     {
-        public static partial class CV
+        static partial class CV
         {
             /// <summary>整数转布尔</summary><param name="I">整数</param><returns>布尔值</returns>
             public static System.Boolean I2B (System.Int32 I) => System.Convert.ToBoolean(I);
