@@ -50,8 +50,6 @@
     <Compile Include="公共.数学.cs" />
     <Compile Include="公共.样式.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="公共.颜色.cs" />
-    <Compile Include="公共.颜色1.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="RenTY LED.ico" />

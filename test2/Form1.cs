@@ -46,8 +46,7 @@ namespace test2
         //}
         private void button1_Click (object sender, EventArgs e)
         {
-            CR C = CR.FromRGB(128,128,128);
-            textBox1.Text = C.R.ToString();
+            
         }
 
 
