@@ -41,11 +41,6 @@
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Properties\公共.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>公共.resx</DependentUpon>
-    </Compile>
     <Compile Include="公共.cs" />
     <Compile Include="公共.数学.cs" />
     <Compile Include="公共.样式.cs" />
@@ -55,15 +50,23 @@
     <Content Include="RenTY LED.ico" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="公共.资源.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>公共.资源.resx</DependentUpon>
+    </Compile>
+    <Compile Include="公共.资源.发布.cs">
+      <DependentUpon>公共.资源.resx</DependentUpon>
+    </Compile>
     <Compile Include="公共.零值.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="公共.转换.cs" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Properties\公共.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>公共.Designer.cs</LastGenOutput>
+    <EmbeddedResource Include="公共.资源.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>公共.资源.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

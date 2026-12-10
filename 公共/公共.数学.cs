@@ -20,10 +20,14 @@
             /// <param name="A"></param><param name="B"></param><param name="C"></param>
             public static System.Double BTW (System.Double A, System.Double B, System.Double C) =>
                 System.Math.Min(Max3(A, B, C), System.Math.Max(Min3(A, B, C), A));
-            /// <summary>角度转弧度</summary><param name="Degree">角度</param><returns>弧度</returns>
-            public static System.Double DegToRad (System.Double Degree) => Degree * System.Math.PI / 180D;
-            /// <summary>弧度转角度</summary><param name="Radius">弧度</param><returns>角度</returns>
-            public static System.Double RadToDeg (System.Double Radius) => Radius * 180D / System.Math.PI;
+            /// <summary>单精度正弦值</summary><param name="V"></param><returns></returns>
+            public static System.Single SinF (System.Double V) => (System.Single)System.Math.Sin(V);
+            /// <summary>单精度余弦值</summary><param name="V"></param><returns></returns>
+            public static System.Single CosF (System.Double V) => (System.Single)System.Math.Cos(V);
+            /// <summary>角度转弧度</summary><param name="角度">角度</param><returns>弧度</returns>
+            public static System.Double DegToRad (System.Double 角度) => 角度 * System.Math.PI / 180D;
+            /// <summary>弧度转角度</summary><param name="弧度">弧度</param><returns>角度</returns>
+            public static System.Double RadToDeg (System.Double 弧度) => 弧度 * 180D / System.Math.PI;
         }
     }
 }

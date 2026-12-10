@@ -9,8 +9,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static RTY.CM;
-using static RTY.Properties.公共;
+using static RTY.CM.RX;
+//using static RTY.Properties.RX;
 
 namespace test2
 {
@@ -46,7 +46,9 @@ namespace test2
         //}
         private void button1_Click (object sender, EventArgs e)
         {
-            
+
+            Icon = 主图标; object a = new object(),b = new object();
+            RTY.CM.Equals(a, b);
         }
 
 

@@ -5,7 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Windows.Forms;
 using static RTY.CM.ST;
-using static RTY.Properties.公共;
+using static RTY.CM.RX;
 
 namespace RTY
 {
