@@ -24,6 +24,9 @@
             public static System.Single SinF (System.Double V) => (System.Single)System.Math.Sin(V);
             /// <summary>单精度余弦值</summary><param name="V"></param><returns></returns>
             public static System.Single CosF (System.Double V) => (System.Single)System.Math.Cos(V);
+            /// <summary>单精度反正切</summary><param name="Y"></param><param name="X"></param><returns></returns>
+            public static System.Single AtanF (System.Double Y, System.Double X)
+                => (System.Single)System.Math.Atan2(Y, X);
             /// <summary>角度转弧度</summary><param name="角度">角度</param><returns>弧度</returns>
             public static System.Double DegToRad (System.Double 角度) => 角度 * System.Math.PI / 180D;
             /// <summary>弧度转角度</summary><param name="弧度">弧度</param><returns>角度</returns>

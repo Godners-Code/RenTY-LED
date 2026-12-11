@@ -41,6 +41,7 @@
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.textBox4 = new System.Windows.Forms.TextBox();
             this.textBox5 = new System.Windows.Forms.TextBox();
+            this.点圈钟1 = new RTY.点圈钟();
             this.SuspendLayout();
             // 
             // label1
@@ -54,6 +55,7 @@
             // 
             // timer1
             // 
+            this.timer1.Interval = 10;
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
             // button2
@@ -138,11 +140,19 @@
             this.textBox5.Size = new System.Drawing.Size(100, 21);
             this.textBox5.TabIndex = 14;
             // 
+            // 点圈钟1
+            // 
+            this.点圈钟1.Location = new System.Drawing.Point(105, 56);
+            this.点圈钟1.Name = "点圈钟1";
+            this.点圈钟1.Size = new System.Drawing.Size(128, 128);
+            this.点圈钟1.TabIndex = 15;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.点圈钟1);
             this.Controls.Add(this.textBox5);
             this.Controls.Add(this.textBox4);
             this.Controls.Add(this.textBox3);
@@ -175,6 +185,7 @@
         private System.Windows.Forms.TextBox textBox3;
         private System.Windows.Forms.TextBox textBox4;
         private System.Windows.Forms.TextBox textBox5;
+        private RTY.点圈钟 点圈钟1;
     }
 }
 

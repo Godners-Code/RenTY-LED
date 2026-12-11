@@ -27,15 +27,15 @@ namespace test2
 
         private void timer1_Tick (object sender, EventArgs e)
         {
-            
-
+         
+            点圈钟1.显示值.Value = DateTime.Now; 点圈钟1.重绘();
         }
 
         private void Form1_KeyPress (object sender, KeyPressEventArgs e)
         {
 
         }
-        //private CR C;
+        private String C;
         //private void writeCR()
         //{
         //    textBox1.Text = $"{C.Red},{C.Green},{C.Blue}";
@@ -46,20 +46,30 @@ namespace test2
         //}
         private void button1_Click (object sender, EventArgs e)
         {
+            timer1.Enabled = true;
+            //Icon = 主图标; object a = new object(),b = new object();
 
-            Icon = 主图标; object a = new object(),b = new object();
-            RTY.CM.Equals(a, b);
+            //test(1, 2, 3, 4, 4, 5, 6, 6, 3, 34, 22);
+            Single r = 0.5F;
+            //Debug.WriteLine($"0=[{点圈钟1.点(r, 0)}], 15=[{点圈钟1.点(r, 15)}], 30=[{点圈钟1.点(r, 30)}],45=[{点圈钟1.点(r, 45)}]");
+            //Debug.WriteLine(点圈钟1.秒环());
+            //Debug.WriteLine(点圈钟1.点(0F,// 8F, 12));
+            //DateTime DTNow = DateTime.Now;
+            //点圈钟1.显示值 = DTNow;
+            //label1.Text = DTNow.Millisecond.ToString(); ;
         }
-
-
-
+        private void test (params Int32[] a)
+        {
+            Debug.WriteLine(a.Length);
+        }
+        
 
 
 
 
         private void button2_Click (object sender, EventArgs e)
         {
-           
+            点圈钟1.比例.秒环半径比例 = 0.08F;
         }
     }
 }
