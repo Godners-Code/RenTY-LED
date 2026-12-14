@@ -23,7 +23,9 @@ namespace RTY
             public SGL 秒针外径比例 = 0.8F; internal SGL S => 秒针外径比例;
             /// <summary>秒环半径比例</summary>
             public SGL 秒环半径比例 = 0.04F; internal SGL F => 秒环半径比例;
-            internal PC比例 () { }
+            /// <summary>全局线宽比例。长宽几何平均=128时，1F=1线宽</summary>
+            public SGL 全局线宽比例 = 1F; internal SGL W => 全局线宽比例;
+            internal PC比例 () { } //0.0078125F;
         }
     }
 }

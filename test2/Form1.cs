@@ -1,7 +1,9 @@
-﻿using System;
+﻿using RTY;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -19,16 +21,18 @@ namespace test2
 
         private void button1_Click (object sender, EventArgs e)
         {
-            DateTime DTNow = DateTime.Now;
-            点圈钟1.显示值.Value = DTNow;
+            Debug.WriteLine(点圈钟1.元素组[3].宽度);
+            点圈钟1.比例.全局线宽比例 =0.5F;
             点圈钟1.重绘();
+            Debug.WriteLine(点圈钟1.元素组[3].宽度);
 
         }
 
         private void button2_Click (object sender, EventArgs e)
         {
+            timer1.Interval = 50;
             timer1.Enabled = !timer1.Enabled;
-           
+            //点圈钟1.元素组[9].显示 = false;
         }
 
         private void timer1_Tick (object sender, EventArgs e)

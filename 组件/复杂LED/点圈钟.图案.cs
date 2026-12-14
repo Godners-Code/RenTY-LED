@@ -15,12 +15,13 @@ namespace RTY
 {
     partial class 点圈钟
     {
-        private static readonly SZR 初始大小 = new SZR(256, 256);
+        private static readonly SZR 初始大小 = new SZR(256,256);
+        private const SGL 线宽因子 = 0.0078125F;
         /// <summary>点圈钟图案</summary>
         public class PC图案
         {
             private const SGL PI2 = (SGL)PI * 2F;
-            private SGL W, H; PTF C; private GP G; private SGL I; private PTF PS;
+            private SGL W, H; PTF C; private GP G; private SGL I; private PTF PS; internal SGL SR;
             private static GP NG { get { GP G = new GP(); G.Reset(); return G; } }
             private PTF CP (SGL R, SGL D) // 点（半径比例，角度，整圈角度=60）
             { SGL A = D / 60F * PI2; return new PTF(C.X * (1F + R * SinF(A)), C.Y * (1F - R * CosF(A))); }
@@ -43,7 +44,7 @@ namespace RTY
                 SGL PA = (SGL)RadToDeg(AtanF(C.Y - PS.Y, C.X - PS.X)); G = NG;
                 G.AddPie(PS.X - W * R.F, PS.Y - H * R.F, W * R.F * 2F, H * R.F * 2F, PA, V.F); return G;
             }
-            internal void Resize (SZF S) { W = S.Width; H = S.Height; C = new PTF(W / 2F, H / 2F); }
+            internal void Resize (SZF S) { W = S.Width; H = S.Height; C = new PTF(W / 2F, H / 2F); SR = SqrtF(W * H); }
             internal readonly FCN[] 法;  // 绘制方法（为构件控件提供数组）
             internal PC图案 () { 法 = new FCN[] { G0, G1, G2, G3, G4, G5, G6, G7, G8, G9 }; }
             /// <summary>返回表示当前对象的字符串</summary><returns>表示当前对象的字符串</returns>

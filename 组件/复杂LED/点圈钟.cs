@@ -1,5 +1,5 @@
 ﻿using static RTY.CM.ST;
-using static RTY.点圈钟.PC显示值.初始值;
+using static RTY.点圈钟.PC元素.初始值;
 using CMC = System.ComponentModel.CategoryAttribute;
 using DPCE = System.Collections.Generic.Dictionary<System.Int32, RTY.点圈钟.PC元素>;
 using FCT = System.Windows.Forms.Control;
@@ -23,10 +23,10 @@ namespace RTY
             AutoScaleMode = 不缩放; Name = "点圈钟"; ResizeRedraw = true;
             ClientSize = 初始大小; ImeMode = 无输入法; Paint += (O, E) => ReDraw(O);
         }
-        private void ReDraw (OBJ O) { M.Resize(((FCT)O).Size); V.Calc(); DrawPDCE(); }
+        private void ReDraw (OBJ O) { G = CreateGraphics(); M.Resize(((FCT)O).Size); ReWidth(); V.Calc(); DrawPDCE(); }
         /// <summary>构造控件</summary>
-        public 点圈钟 () { InitForm(); M.Resize(Size); InitPDCE(); G = CreateGraphics(); }
-        private readonly GPH G; private readonly DPCE E = new DPCE();
+        public 点圈钟 () { InitForm(); M.Resize(Size); InitPDCE(); ReWidth(); G = CreateGraphics(); }
+        private GPH G; private readonly DPCE E = new DPCE();
         /// <summary>
         /// 点圈钟元素，[Key=Value.Name]：
         /// 0=背景, 1=细线, 2=粗线, 3=时针, 4=分针,
@@ -37,8 +37,8 @@ namespace RTY
         private void InitPDCE ()
         { for (INT I = 0; I < 10; I++) { E.Add(I, new PCE(名[I], M.法[I], 色[I], 宽[I], 充[I], 启[I])); } }
         private void DrawPDCE () { for (INT I = 0; I < E.Count; I++) E[I].绘制(G, R, V); }
-        private readonly PCR R = new PCR(); private readonly PCV V = new PCV();
-        private readonly PCM M = new PCM();
+        private void ReWidth () { for (INT I = 0; I < 10; I++) E[I].宽度 = 宽[I] * R.W * M.SR * 线宽因子; }
+        private readonly PCR R = new PCR(); private readonly PCV V = new PCV(); private readonly PCM M = new PCM();
         /// <summary>点圈钟比例</summary>
         [CMC("Appearance")]
         public PCR 比例 => R;
