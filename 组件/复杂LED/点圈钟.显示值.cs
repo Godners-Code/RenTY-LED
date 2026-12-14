@@ -12,7 +12,7 @@ namespace RTY
         {
             private SDT _Value;
             /// <summary>显示值，不出发重绘</summary>
-            public SDT Value { get => _Value; set { _Value = value; Calc(); } }
+            public SDT Value { get => _Value; set { _Value = value; 算值(); } }
             /// <summary>小时值</summary>
             public SGL 小时值; internal SGL H => 小时值;
             /// <summary>分钟值</summary>
@@ -21,7 +21,7 @@ namespace RTY
             public SGL 秒值; internal SGL S => 秒值;
             /// <summary>毫秒比例</summary>
             public SGL 毫秒比例; internal SGL F => 毫秒比例;
-            internal void Calc ()
+            internal void 算值 ()
             {
                 小时值 = (_Value.Hour % 12F) + (_Value.Minute / 60F);
                 分钟值 = _Value.Minute + _Value.Second / 60F;

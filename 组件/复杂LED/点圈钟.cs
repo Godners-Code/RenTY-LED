@@ -18,14 +18,14 @@ namespace RTY
     /// <summary>点圈钟</summary>
     public partial class 点圈钟 : FUC
     {
-        private void InitForm ()
+        private void 构造控件 ()
         {
             AutoScaleMode = 不缩放; Name = "点圈钟"; ResizeRedraw = true;
-            ClientSize = 初始大小; ImeMode = 无输入法; Paint += (O, E) => ReDraw(O);
+            ClientSize = 初始大小; ImeMode = 无输入法; Paint += (O, E) => 重绘(O);
         }
-        private void ReDraw (OBJ O) { G = CreateGraphics(); M.Resize(((FCT)O).Size); ReWidth(); V.Calc(); DrawPDCE(); }
+        private void 重绘 (OBJ O) { G = CreateGraphics(); M.变形(((FCT)O).Size); 变线(); V.算值(); 画元素(); }
         /// <summary>构造控件</summary>
-        public 点圈钟 () { InitForm(); M.Resize(Size); InitPDCE(); ReWidth(); G = CreateGraphics(); }
+        public 点圈钟 () { 构造控件(); M.变形(Size); 定义元素(); 变线(); G = CreateGraphics(); }
         private GPH G; private readonly DPCE E = new DPCE();
         /// <summary>
         /// 点圈钟元素，[Key=Value.Name]：
@@ -34,10 +34,10 @@ namespace RTY
         /// </summary>
         [CMC("Appearance")]
         public DPCE 元素组 => E;
-        private void InitPDCE ()
+        private void 定义元素 ()
         { for (INT I = 0; I < 10; I++) { E.Add(I, new PCE(名[I], M.法[I], 色[I], 宽[I], 充[I], 启[I])); } }
-        private void DrawPDCE () { for (INT I = 0; I < E.Count; I++) E[I].绘制(G, R, V); }
-        private void ReWidth () { for (INT I = 0; I < 10; I++) E[I].宽度 = 宽[I] * R.W * M.SR * 线宽因子; }
+        private void 画元素 () { for (INT I = 0; I < E.Count; I++) E[I].绘制(G, R, V); }
+        private void 变线 () { for (INT I = 0; I < 10; I++) E[I].宽度 = 宽[I] * R.W * M.SR * 线宽因子; }
         private readonly PCR R = new PCR(); private readonly PCV V = new PCV(); private readonly PCM M = new PCM();
         /// <summary>点圈钟比例</summary>
         [CMC("Appearance")]
@@ -51,6 +51,6 @@ namespace RTY
         /// <summary>显示值，触发重绘</summary>
         public SDT Value { get => V.Value; set { V.Value = value; 重绘(); } }
         /// <summary>刷新显示</summary>
-        public void 重绘 () => ReDraw(this);
+        public void 重绘 () => 重绘(this);
     }
 }
