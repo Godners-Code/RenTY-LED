@@ -45,9 +45,6 @@
     <Compile Include="复杂LED\点圈钟.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="复杂LED\点圈钟.Designer.cs">
-      <DependentUpon>点圈钟.cs</DependentUpon>
-    </Compile>
     <Compile Include="复杂LED\点圈钟.元素.cs">
       <SubType>UserControl</SubType>
       <DependentUpon>点圈钟.cs</DependentUpon>
@@ -149,9 +146,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="复杂LED\点圈钟.resx">
-      <DependentUpon>点圈钟.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="键值.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>键值.Designer.cs</LastGenOutput>

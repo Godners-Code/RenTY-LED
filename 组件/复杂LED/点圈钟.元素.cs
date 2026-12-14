@@ -21,8 +21,10 @@ namespace RTY
             public BOL 显示 { get; set; }
             /// <summary>元素名称</summary>
             public STR 名称 { get; }
-            internal PEN 画笔 { get; private set; }
-            internal BRS 刷子 { get; private set; }
+            /// <summary>画笔</summary>
+            public PEN 画笔 { get; private set; }
+            /// <summary>刷子</summary>
+            public BRS 刷子 { get; private set; }
             private SDC _颜色;
             /// <summary>元素颜色</summary>
             public SDC 颜色
@@ -30,8 +32,8 @@ namespace RTY
             private SGL _宽度;
             /// <summary>元素宽度</summary>
             public SGL 宽度 { get => _宽度; set { _宽度 = value; 画笔 = new PEN(_颜色, 宽度); } }
-            internal readonly FCN 画法;
-            internal readonly BOL 填充;
+            private readonly FCN 画法;
+            private readonly BOL 填充;
             internal void 绘制 (GPH G, PCR R, PCV V)
             { if (!显示) return; if (填充) G.FillPath(刷子, 画法(R, V)); else G.DrawPath(画笔, 画法(R, V)); }
             internal PC元素 (STR 名称, FCN 画法, SDC 颜色, SGL 宽度, BOL 填充, BOL 显示)

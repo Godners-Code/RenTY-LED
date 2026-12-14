@@ -6,7 +6,7 @@ namespace RTY
     {
         /// <summary>点圈钟样式</summary>
         public class PC比例
-        {
+        {            
             /// <summary>中圈半径比例</summary>
             public SGL 中圈半径比例 = 0.05F; internal SGL C => 中圈半径比例;
             /// <summary>中点半径比例</summary>
