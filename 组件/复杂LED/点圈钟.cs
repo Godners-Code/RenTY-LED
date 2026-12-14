@@ -1,95 +1,68 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Diagnostics;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using static RTY.CM.ZV;
-using static RTY.CM.MT;
-using GP = System.Drawing.Drawing2D.GraphicsPath;
-using System.Drawing.Text;
+﻿using System.Drawing;
+using CLR = System.Drawing.Color;
+using CMC = System.ComponentModel.CategoryAttribute;
+using DPCE = System.Collections.Generic.Dictionary<System.Int32, RTY.点圈钟.PC元素>;
+using FCT = System.Windows.Forms.Control;
+using FUC = System.Windows.Forms.UserControl;
+using GPH = System.Drawing.Graphics;
+using INT = System.Int32;
+using OBJ = System.Object;
+using PCE = RTY.点圈钟.PC元素;
+using PCM = RTY.点圈钟.PC图案;
+using PCR = RTY.点圈钟.PC比例;
+using PCV = RTY.点圈钟.PC显示值;
+using PEA = System.Windows.Forms.PaintEventArgs;
+using SAA = System.EventArgs;
+using SZF = System.Drawing.SizeF;
+
+
 
 namespace RTY
 {
     /// <summary>点圈钟</summary>
-    public partial class 点圈钟 : UserControl
+    public partial class 点圈钟 : FUC
     {
         /// <summary>构造控件</summary>
-        public 点圈钟 ()
-        {
-            InitializeComponent(); 初始化元素组(); GPH = CreateGraphics();
-        }
+        public 点圈钟 () { InitializeComponent(); M.Resize(Size); InitPDCE(); G = CreateGraphics(); }
+        private readonly GPH G;
+        private readonly DPCE E = new DPCE();
         /// <summary>点圈钟元素</summary>
-        public readonly Dictionary<Int32, PC元素> 元素组 = new Dictionary<Int32, PC元素>();
-        private void 初始化元素组 ()
+        /// <remarks>Key, Value.Name: 0 = 背景, 1 = 细线, 2 = 粗线, 3 = 时针, 4 = 分针, 5 = 秒针, 6 = 中圈, 7 = 中点,  8 = 秒环, 9 = 秒扇</remarks>
+        [CMC("Appearance")]
+        public DPCE 元素组 => E;
+        private void InitPDCE ()
         {
-            Color 背景色 = Color.Black, 前景色 = Color.White, 强调色 = Color.Red; 元素组.Clear();
-            元素组.Add(0, new PC元素("背景", 背景, 背景色, 1F, true, true));
-            元素组.Add(6, new PC元素("中圈", 中圈, 前景色, 1F, true, true));
-            元素组.Add(7, new PC元素("中点", 中点, 背景色, 1F, true, true));
-            元素组.Add(2, new PC元素("粗线", 粗线, 前景色, 3F, false, true));
-            元素组.Add(1, new PC元素("细线", 细线, 前景色, 1F, false, true));
-            元素组.Add(3, new PC元素("时针", 时针, 前景色, 3F, false, true));
-            元素组.Add(4, new PC元素("分针", 分针, 前景色, 2F, false, true));
-            元素组.Add(5, new PC元素("秒针", 秒针, 强调色, 1F, false, true));
-            元素组.Add(8, new PC元素("秒环", 秒环, 强调色, 1F, false, true));
-            元素组.Add(9, new PC元素("秒扇", 秒扇, 强调色, 1F, true, true));
+            CLR 背景色 = CLR.Black, 前景色 = CLR.White, 强调色 = CLR.Red; E.Clear();
+            E.Add(0, new PCE("背景", M.G0, 背景色, 1F, true, true));
+            E.Add(6, new PCE("中圈", M.G6, 前景色, 1F, true, true));
+            E.Add(7, new PCE("中点", M.G7, 背景色, 1F, true, true));
+            E.Add(2, new PCE("粗线", M.G2, 前景色, 3F, false, true));
+            E.Add(1, new PCE("细线", M.G1, 前景色, 1F, false, true));
+            E.Add(3, new PCE("时针", M.G3, 前景色, 3F, false, true));
+            E.Add(4, new PCE("分针", M.G4, 前景色, 2F, false, true));
+            E.Add(5, new PCE("秒针", M.G5, 强调色, 1F, false, true));
+            E.Add(8, new PCE("秒环", M.G8, 强调色, 1F, false, true));
+            E.Add(9, new PCE("秒扇", M.G9, 强调色, 1F, true, true));
         }
-        private Single 宽 => Size.Width; private Single 高 => Size.Height;
-        private PointF 中心 => new PointF(宽 / 2F, 高 / 2F);
+        private void DrawPDCE () { for (INT I = 0; I < E.Count; I++) E[I].绘制(G, R, V); }
+        private PCR R = new PCR(); private PCV V = new PCV(); private PCM M = new PCM();
         /// <summary>点圈钟比例</summary>
-        public PC比例 比例 = new PC比例(); private PC比例 R => 比例;        
-        private static GP NGP { get { GP G = new GP(); G.Reset(); return G; } }
-        private static void GP起线 (GP G) => G.StartFigure();
-        private GP 背景 () { GP G = NGP; G.AddRectangle(new RectangleF(0F, 0F, 宽, 高)); return G; }
-        private void GP中心 (GP G, Single 半径) => G.AddEllipse
-            (中心.X - 宽 * 半径, 中心.Y - 高 * 半径, 宽 * 半径 * 2F, 高 * 半径 * 2F);
-        private GP 中圈 () { GP G = NGP; GP中心(G, R.C); return G; }
-        private GP 中点 () { GP G = NGP; GP中心(G, R.P); return G; }
-        private void GP刻度 (GP G, Single 内径, Single 值, Single 满值)
-            => G.AddLine(点(1F, 值, 满值), 点(内径, 值, 满值));
-        private GP 粗线 ()
-        { GP G = NGP; for (Int32 I = 0; I < 12; I++) { GP起线(G); GP刻度(G, R.B, I, 12); } return G; }
-        private GP 细线 ()
-        { GP G = NGP; for (Int32 I = 0; I < 60; I++) { GP起线(G); GP刻度(G, R.L, I, 60); } return G; }
+        [CMC("Appearance")]
+        public PCR 比例 => R;
         /// <summary>点圈钟显示值</summary>
-        public PC显示值 显示值 = new PC显示值(); private PC显示值 V => 显示值;
-        private PointF 时点 => 点(R.H, V.H, 12);
-        private PointF 分点 => 点(R.M, V.M, 60);
-        private PointF 秒点 => 点(R.S, V.S, 60);
-        private Single 头角 => (Single)RadToDeg(AtanF(中心.Y - 秒点.Y, 中心.X - 秒点.X));
-        private GP 时针 () { GP G = NGP; G.AddLine(中心, 时点); return G; }
-        private GP 分针 () { GP G = NGP; G.AddLine(中心, 分点); return G; }
-        private GP 秒针 () { GP G = NGP; G.AddLine(中心, 秒点); return G; }
-        private void GP秒环 (GP G) =>
-            G.AddEllipse(秒点.X - 宽 * R.F, 秒点.Y - 高 * R.F, 宽 * R.F * 2F, 高 * R.F * 2F);
-        private GP 秒环 () { GP G = NGP; GP秒环(G); return G; }
-        private void GP秒扇 (GP G) =>
-            G.AddPie(秒点.X - 宽 * R.F, 秒点.Y - 高 * R.F, 宽 * R.F * 2F, 高 * R.F * 2F, 头角, V.F);
-        private GP 秒扇 () { GP G = NGP; if (V.F == 0) return G; GP秒扇(G); return G; }
-        private readonly Graphics GPH;
-
-
-
+        [CMC("Appearance")]
+        public PCV 显示值 => V;
+        /// <summary>点圈钟绘图</summary>
+        [CMC("Appearance")]
+        public PCM 图案 => M;
         /// <summary>刷新显示</summary>
-        public void 重绘 () 
-        { 
+        public void 重绘 () => 大小(Size);
+        /// <summary>设置大小</summary>
+        public void 大小 (SZF S) { M.Resize(S); V.Calc(); DrawPDCE(); }
 
-            for (Int32 I = 0; I < 元素组.Count; I++) 元素组[I].绘制(GPH); 
-        }
-        private const Single PI2 = (Single)Math.PI * 2F;
-        private PointF 点 (Single 半径比例, Single 角度, Single 整圈)
-        {
-            Single 弧度 = 角度 / 整圈 * PI2;
-            return new PointF(中心.X * (1F + 半径比例 * SinF(弧度)),
-                中心.Y * (1F - 半径比例 * CosF(弧度)));
-        }
-
-
+        private SZF OS(OBJ O) => ((FCT)O).Size;
+        private void RS_PEA (OBJ O, PEA E) => 大小(OS(O));
+        private void RS_EA (OBJ O, SAA E) => 大小(OS(O));
     }
 }
+

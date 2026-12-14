@@ -27,8 +27,10 @@ namespace test2
 
         private void timer1_Tick (object sender, EventArgs e)
         {
-         
-            点圈钟1.显示值.Value = DateTime.Now; 点圈钟1.重绘();
+            DateTime DTNow = DateTime.Now;
+            点圈钟1.显示值.Value = DTNow; 点圈钟1.重绘();
+            
+            label1.Text = DTNow.ToString();
         }
 
         private void Form1_KeyPress (object sender, KeyPressEventArgs e)
@@ -69,7 +71,12 @@ namespace test2
 
         private void button2_Click (object sender, EventArgs e)
         {
-            点圈钟1.比例.秒环半径比例 = 0.08F;
+            点圈钟1.元素组[3].颜色 = Color.Yellow;
+        }
+
+        private void 点圈钟1_SizeChanged (object sender, EventArgs e)
+        {
+
         }
     }
 }

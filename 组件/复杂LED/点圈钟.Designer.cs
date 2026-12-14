@@ -36,7 +36,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Name = "点圈钟";
             this.Size = new System.Drawing.Size(256, 256);
-             this.ResumeLayout(false);
+            this.SizeChanged += new System.EventHandler(this.RS_EA);
+            this.Paint += new System.Windows.Forms.PaintEventHandler(this.RS_PEA);
+            this.Resize += new System.EventHandler(this.RS_EA);
+            this.ResumeLayout(false);
 
         }
 

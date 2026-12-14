@@ -60,6 +60,10 @@
       <SubType>UserControl</SubType>
       <DependentUpon>点圈钟.cs</DependentUpon>
     </Compile>
+    <Compile Include="复杂LED\点圈钟.图案.cs">
+      <SubType>UserControl</SubType>
+      <DependentUpon>点圈钟.cs</DependentUpon>
+    </Compile>
     <Compile Include="键值.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

@@ -41,6 +41,7 @@
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.textBox4 = new System.Windows.Forms.TextBox();
             this.textBox5 = new System.Windows.Forms.TextBox();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.点圈钟1 = new RTY.点圈钟();
             this.SuspendLayout();
             // 
@@ -140,18 +141,27 @@
             this.textBox5.Size = new System.Drawing.Size(100, 21);
             this.textBox5.TabIndex = 14;
             // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(172, 315);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(200, 100);
+            this.flowLayoutPanel1.TabIndex = 16;
+            // 
             // 点圈钟1
             // 
             this.点圈钟1.Location = new System.Drawing.Point(105, 56);
             this.点圈钟1.Name = "点圈钟1";
             this.点圈钟1.Size = new System.Drawing.Size(128, 128);
             this.点圈钟1.TabIndex = 15;
+            this.点圈钟1.SizeChanged += new System.EventHandler(this.点圈钟1_SizeChanged);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.点圈钟1);
             this.Controls.Add(this.textBox5);
             this.Controls.Add(this.textBox4);
@@ -186,6 +196,7 @@
         private System.Windows.Forms.TextBox textBox4;
         private System.Windows.Forms.TextBox textBox5;
         private RTY.点圈钟 点圈钟1;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
     }
 }
 

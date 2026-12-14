@@ -1,5 +1,7 @@
-﻿using System;
-using static RTY.CM.ZV;
+﻿using static RTY.CM.ZV;
+using SDT = System.DateTime;
+using SGL = System.Single;
+using STR = System.String;
 
 namespace RTY
 {
@@ -8,18 +10,18 @@ namespace RTY
         /// <summary>点圈钟显示值</summary>
         public class PC显示值
         {
-            private DateTime _Value;
+            private SDT _Value;
             /// <summary>显示值</summary>
-            public DateTime Value { get => _Value; set { _Value = value; Calc(); } }
+            public SDT Value { get => _Value; set { _Value = value; Calc(); } }
             /// <summary>小时值</summary>
-            public Single 小时值; internal Single H => 小时值;
+            public SGL 小时值; internal SGL H => 小时值;
             /// <summary>分钟值</summary>
-            public Single 分钟值; internal Single M => 分钟值;
+            public SGL 分钟值; internal SGL M => 分钟值;
             /// <summary>秒值</summary>
-            public Single 秒值; internal Single S => 秒值;
+            public SGL 秒值; internal SGL S => 秒值;
             /// <summary>毫秒比例</summary>
-            public Single 毫秒比例; internal Single F => 毫秒比例;
-            private void Calc ()
+            public SGL 毫秒比例; internal SGL F => 毫秒比例;
+            internal void Calc ()
             {
                 小时值 = (_Value.Hour % 12F) + (_Value.Minute / 60F);
                 分钟值 = _Value.Minute + _Value.Second / 60F;
@@ -30,7 +32,7 @@ namespace RTY
             /// <summary>返回表示当前对象的字符串</summary><returns>表示当前对象的字符串</returns>
             public override string ToString () => Value.ToString();
             /// <summary>返回表示当前对象的字符串</summary><returns>表示当前对象的字符串</returns>
-            public String ToString (String Format) => Value.ToString(Format);
+            public STR ToString (STR Format) => Value.ToString(Format);
         }
     }
 }
