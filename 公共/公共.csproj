@@ -47,7 +47,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="README.md" />
     <Content Include="RenTY LED.ico" />
+    <Content Include="USAGE.md" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="公共.资源.Designer.cs">

@@ -65,7 +65,7 @@
             this.点圈钟1.ImeMode = System.Windows.Forms.ImeMode.Disable;
             this.点圈钟1.Location = new System.Drawing.Point(34, 57);
             this.点圈钟1.Name = "点圈钟1";
-            this.点圈钟1.Size = new System.Drawing.Size(512, 128);
+            this.点圈钟1.Size = new System.Drawing.Size(135, 105);
             this.点圈钟1.TabIndex = 3;
             this.点圈钟1.Value = new System.DateTime(2000, 1, 1, 0, 0, 0, 0);
             // 

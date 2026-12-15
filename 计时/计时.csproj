@@ -91,6 +91,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="README.md" />
     <Content Include="RenTY LED.ico" />
   </ItemGroup>
   <ItemGroup>

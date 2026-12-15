@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/解决方案项/">
+    <File Path="README.md" />
+    <File Path="SUMMARY.md" />
+  </Folder>
   <Project Path="test2/test2.csproj" Id="f1e4031e-c6bc-4602-9020-006184b90fa0" />
   <Project Path="倒数/倒数.csproj" Id="9068657f-6bf2-4660-b7c4-59b0eab4ae43" />
   <Project Path="公共/公共.csproj" Id="6ce99fa1-4abf-46f3-a71f-e89ae4a727f5" />

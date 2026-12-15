@@ -137,7 +137,9 @@
     <Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="README.md" />
     <Content Include="RenTY LED.ico" />
+    <Content Include="USAGE.md" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\公共\公共.csproj">
